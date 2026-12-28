@@ -4,6 +4,8 @@
 var API_URL = 'https://script.google.com/macros/s/AKfycbyHzlLqzWkMH9kDyYKfaekBmutJ06WyNkr5h1gRaUfpOwhgzNuUMhMmY06rACM3xsaksg/exec';
 
 var PCOR = {'Sabores':'#FFC84A','Retornáveis':'#D3202B','Refri Single':'#FF5A5F','Sucos':'#3DBE4E','Powerade':'#3B8BFF','Aperitivos':'#B07BFF'};
+// Imagens dos pilares, as mesmas da apresentação do incentivo.
+var PIMG = {'Sabores':'img/sabores.webp','Retornáveis':'img/retornaveis.webp','Refri Single':'img/refri-single.webp','Sucos':'img/sucos.webp','Powerade':'img/powerade.webp','Aperitivos':'img/aperitivos.svg'};
 var GRUPO_NOME = {'GC':'Gerentes Comerciais','Mista':'Supervisores mista','Segmentada':'Supervisores segmentada'};
 
 function api(fn){
