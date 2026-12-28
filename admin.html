@@ -227,7 +227,7 @@ function rMes(){
         '<td><select class="inp" data-manual>'+['','Aberto','Travado','Encerrado'].map(function(o){return '<option value="'+o+'"'+(m.manual===o?' selected':'')+'>'+(o||'Automático (pelas datas)')+'</option>';}).join('')+'</select></td>'+
         '<td><span class="tag '+esc(m.status.replace(' ',''))+'">'+esc(m.status)+'</span></td><td><button class="btn ok" data-acao="salvarMes">Salvar</button></td></tr>';
     }).join('')+'</tbody></table></div>'+
-    '<p class="nota">Automático: abre e fecha sozinho pelas datas, no horário de Brasília. Use "Encerrado" depois de lançar todos os resultados do mês; aí nenhum confronto novo entra, nem manual. Para tirar um pilar dos desafios de um mês, escreva o nome dele na coluna Pilares fora da aba Meses da planilha.</p>';
+    '<p class="nota">Mês sem data fica como "Em breve" e não abre. Para abrir, escolha a data e a hora da abertura, confira o fechamento sugerido (quinto dia útil) e clique em Salvar. Automático: abre e fecha sozinho pelas datas, no horário de Brasília. Use "Encerrado" depois de lançar todos os resultados do mês; aí nenhum confronto novo entra, nem manual. Para tirar um pilar dos desafios de um mês, escreva o nome dele na coluna Pilares fora da aba Meses da planilha.</p>';
 }
 
 function rLog(){
@@ -241,7 +241,12 @@ function textoAcesso(s){ return 'Fast Start 2027 · Confrontos\nAcesso: '+s.cod+
 /* ---------- eventos ---------- */
 document.getElementById('btnLogin').onclick=entrar;
 document.getElementById('senha').addEventListener('keydown',function(e){ if(e.key==='Enter') entrar(); });
-document.addEventListener('change',function(e){ if(e.target.id==='selMes'){ st.mesConf=e.target.value; render(); }
+// Ao escolher a abertura, sugere o fechamento no quinto dia útil, às 23h59. Dá para mudar antes de salvar.
+function quintoDiaUtil(ab){ var d=new Date(ab.slice(0,10)+'T23:59'), n=0; for(;;){ if(d.getDay()%6) n++; if(n>=5) break; d.setDate(d.getDate()+1); } return toLocalInput(d.getTime()); }
+document.addEventListener('change',function(e){
+  if(e.target.matches('[data-ab]')){ var fe=e.target.closest('tr').querySelector('[data-fe]'); if(e.target.value&&(!fe.value||fe.dataset.auto||fe.value<=e.target.value)){ fe.value=quintoDiaUtil(e.target.value); fe.dataset.auto='1'; } return; }
+  if(e.target.matches('[data-fe]')){ delete e.target.dataset.auto; return; }
+  if(e.target.id==='selMes'){ st.mesConf=e.target.value; render(); }
   if(e.target.id==='mA'||e.target.id==='mB'){
     var a=document.getElementById('mA'), b=document.getElementById('mB'), p=document.getElementById('mP'), antes=p.value;
     if(e.target===a){ var A=sup(a.value); Array.prototype.forEach.call(b.options,function(o){ var s=sup(o.value); o.hidden=!!(s&&A&&(s.cod===A.cod||grupoDe(s)!==grupoDe(A))); }); if(b.selectedOptions[0]&&b.selectedOptions[0].hidden) b.value=''; }

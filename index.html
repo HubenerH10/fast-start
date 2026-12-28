@@ -204,8 +204,8 @@ function render(){
 function htmlMes(){
   var e = st.estado, m = mesAtual();
   var txt = {
-    'Aberto':['Desafios abertos','Até '+dt(m.fechamento)+'. Quem registrar primeiro garante o adversário.'],
-    'Em breve':['Desafios ainda não abriram','Abrem em '+dt(m.abertura)+'.'],
+    'Aberto':['Desafios abertos',(m.fechamento?'Até '+dt(m.fechamento)+'. ':'')+'Quem registrar primeiro garante o adversário.'],
+    'Em breve':['Desafios ainda não abriram',m.abertura ? 'Abrem em '+dt(m.abertura)+'.' : 'A data de abertura vai ser avisada depois dos treinamentos.'],
     'Travado':['Desafios fechados','Os confrontos de '+m.nome+' estão valendo. Resultado sai com o fechamento do mês.'],
     'Encerrado':['Mês encerrado','Resultados de '+m.nome+' publicados.']
   }[m.status] || [m.status,''];
@@ -279,7 +279,7 @@ function renderFluxo(){
   }
   else if(m.status!=='Aberto'){
     h = cab(m.status==='Em breve' ? 'Os desafios ainda não abriram' : 'Os desafios de '+esc(m.nome)+' estão fechados')+
-      '<p class="ajuda">'+(m.status==='Em breve' ? 'Volte em '+esc(dt(m.abertura))+'. Quem registrar primeiro garante o adversário.' : 'Você ficou sem confronto neste mês. O próximo abre no início do mês que vem.')+'</p>'+
+      '<p class="ajuda">'+(m.status==='Em breve' ? (m.abertura ? 'Volte em '+esc(dt(m.abertura))+'.' : 'A data de abertura vai ser avisada depois dos treinamentos.')+' Quem registrar primeiro garante o adversário.' : 'Você ficou sem confronto neste mês. O próximo abre no início do mês que vem.')+'</p>'+
       '<div class="acoes"><button class="btn ghost full" data-acao="fechar">Voltar</button></div>';
   }
   else if(st.passo==='alvo'){
